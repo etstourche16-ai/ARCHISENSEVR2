@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR SensoCare - Solutions immersives</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+    <style>
+        :root {
+            --sky-blue: #87CEEB;
+            --mint-green: #98FB98;
+            --light-gray: #f5f5f5;
+            --text-dark: #333;
+            --soft-blue: #e6f7ff;
+            --light-mint: #e8f5e9;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(
+                to bottom, 
+                rgba(255,255,255,0.5) 0%,
+                rgba(255,255,255,0.7) 50%,
+                rgba(255,255,255,0.9) 100%
+            ), url('https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--sky-blue), var(--mint-green));
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            text-align: center;
+            padding: 0 1rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo i {
+            font-size: 2.8rem;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto 1rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(black);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            position: relative;
+            padding: 0 1.5rem;
+        }
+        
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--sky-blue), var(--mint-green));
+            border-radius: 4px;
+        }
+        
+        .section-description {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 800px;
+            margin: 1.5rem auto 3rem;
+            line-height: 1.7;
+            font-weight: 300;
+            background-color: rgba(255,255,255,0.8);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .environments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+        
+        .environment-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+        
+        .environment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+        
+        .environment-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--sky-blue), var(--mint-green));
+        }
+        
+        .card-header {
+            padding: 1.8rem 1.8rem 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-header h3 {
+            font-size: 1.7rem;
+            margin-bottom: 0.8rem;
+            color: var(--sky-blue);
+            font-weight: 700;
+        }
+        
+        .card-header p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 1rem;
+            min-height: 100px;
+        }
+        
+        .card-content {
+            padding: 1.8rem;
+        }
+        
+        .time-options {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        
+        .time-option {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(135, 206, 235, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(135, 206, 235, 0.2);
+        }
+        
+        .time-option:hover {
+            background: rgba(135, 206, 235, 0.2);
+        }
+        
+        .time-option.selected {
+            background: rgba(135, 206, 235, 0.3);
+            border: 1px solid var(--sky-blue);
+        }
+        
+        .time-option input {
+            margin-bottom: 0.6rem;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .time-option label {
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .view-button {
+            display: block;
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--sky-blue), var(--mint-green));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1.8rem;
+            transition: var(--transition);
+        }
+        
+        .view-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .view-button i {
+            margin-left: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .view-button:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Pannellum Viewer Container */
+        .pannellum-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1000;
+            display: none;
+        }
+        
+        #pannellum-viewer {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .pannellum-controls {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            z-index: 1001;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .pannellum-button {
+            background: rgba(30, 30, 46, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .pannellum-button:hover {
+            background: var(--sky-blue);
+            transform: scale(1.1);
+        }
+        
+        .environment-info {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.2rem 1.8rem;
+            border-radius: 15px;
+            max-width: 350px;
+            z-index: 1001;
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .environment-info h3 {
+            color: var(--sky-blue);
+            margin-bottom: 0.8rem;
+            font-size: 1.6rem;
+        }
+        
+        .environment-info p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1002;
+        }
+        
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 7px solid rgba(135, 206, 235, 0.3);
+            border-top: 7px solid var(--sky-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 2rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: white;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            width: 300px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--sky-blue), var(--mint-green));
+            transition: width 0.3s ease;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 6rem;
+            padding: 3rem;
+            color: white;
+            font-size: 1rem;
+            background: linear-gradient(135deg, var(--sky-blue), var(--mint-green));
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .environments-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .time-options {
+                flex-direction: column;
+            }
+            
+            .environment-info {
+                max-width: 280px;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: 15px;
+            }
+            
+            body {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="position: absolute; top: 18px; left: 24px; z-index: 200;"></div>
+            <a href="index.html" style="display: flex; align-items: center; gap: 0.5rem; background: rgba(135,206,235,0.95); color: #fff; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: background 0.2s;">
+                <i class="fas fa-arrow-left"></i>
+                Retour
+            </a>
+        </div>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-vr-cardboard"></i>
+                    <h1>ARCHISENSE VR</h1>
+                </div>
+                <p class="subtitle">Solutions immersives en réalité virtuelle pour l'audiologie </p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="section-title">
+            <h2>Démonstrations 360°</h2>
+        </div>
+        <p class="section-description">Découvrez nos environnements virtuels spécialement conçus pour l'apaisement sensoriel et la thérapie. Chaque démo offre une expérience immersive unique adaptée aux besoins spécifiques des personnes autistes.</p>
+
+        <div class="environments-grid">
+            <!-- Plage Sereline -->
+            <div class="environment-card">
+                <div class="card-header">
+                    <h3>Jardain Sensoriel</h3>
+                   
+                </div>
+                <div class="card-content">
+                    <button class="view-button" data-env="plage">Voir en VR <i class="fas fa-glasses"></i></button>
+                </div>
+            </div>
+
+            <!-- Forêt Enchantée -->
+            <div class="environment-card">
+                <div class="card-header">
+                    <h3>Forêt Enchantée</h3>
+                </div>
+                <div class="card-content">
+                    <button class="view-button" data-env="foret">Voir en VR <i class="fas fa-glasses"></i></button>
+                </div>
+            </div>
+
+            <!-- Montagne Majestueuse -->
+            <div class="environment-card">
+                <div class="card-header">
+                    <h3>Salle Multisenseriale</h3>
+                    
+                </div>
+                <div class="card-content">
+                    <button class="view-button" data-env="montagne">Voir en VR <i class="fas fa-glasses"></i></button>
+                </div>
+            </div>
+
+         
+            <div class="environment-card">
+                <div class="card-header">
+                    <h3>Salle D'appaisemenet</h3>
+                </div>
+                <div class="card-content">
+                    <button class="view-button" data-env="jardin">Voir en VR <i class="fas fa-glasses"></i></button>
+                </div>
+            </div>
+
+            <!-- Jardin Lunaire -->
+            <div class="environment-card">
+                <div class="card-header">
+                    <h3>Jardin Senseriale </h3>
+                </div>
+                <div class="card-content">
+                    <button class="view-button" data-env="lunaire">Voir en VR <i class="fas fa-glasses"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pannellum Viewer -->
+    <div class="pannellum-container" id="pannellumViewer">
+        <div class="pannellum-controls">
+            <button class="pannellum-button" id="fullscreenButton">
+                <i class="fas fa-expand"></i>
+            </button>
+            <button class="pannellum-button" id="vrButton">
+                <i class="fas fa-vr-cardboard"></i>
+            </button>
+            <button class="pannellum-button" id="closeViewer">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="environment-info">
+            <h3 id="currentEnvName">jardain sensoriel</h3>
+            <p id="currentEnvDesc">Détendez-vous au bord d'une plage calme...</p>
+        </div>
+        
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner"></div>
+            <div class="loading-text">Chargement de l'environnement...</div>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+        </div>
+        
+        <div id="pannellum-viewer"></div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; ARCHISENSE VR - Solutions immersives en réalité virtuelle pour la thérapie sensorielle</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    <script>
+        // Viewer functionality
+        const pannellumViewer = document.getElementById('pannellumViewer');
+        const closeViewer = document.getElementById('closeViewer');
+        const fullscreenButton = document.getElementById('fullscreenButton');
+        const vrButton = document.getElementById('vrButton');
+        const viewButtons = document.querySelectorAll('.view-button');
+        const currentEnvName = document.getElementById('currentEnvName');
+        const currentEnvDesc = document.getElementById('currentEnvDesc');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const progressBar = document.getElementById('progressBar');
+        let viewer = null;
+        
+        // Environment data with image paths
+        const environmentData = {
+            plage: {
+                name: 'jardain sensoriel',
+                image: 'images/p1.jpg'
+            },
+            foret: {
+                name: 'Forêt Enchantée',
+                image: 'images/p3.jpg'
+            },
+            montagne: {
+                name: 'salle multisenseriale',
+                image: 'images/p5.jpg'
+            },
+            jardin: {
+                name: "Salle D'appaisemenet",
+                image: 'images/p4.jpg'
+            },
+            lunaire: {
+                name: 'Jardin Senseriale',
+                image: 'images/p6.jpg'
+            }
+        };
+        
+        // Simulate image loading progress
+        function simulateProgress() {
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    // Hide loading overlay after a short delay
+                    setTimeout(() => {
+                        loadingOverlay.style.display = 'none';
+                    }, 500);
+                } else {
+                    width++;
+                    progressBar.style.width = width + '%';
+                }
+            }, 20);
+        }
+        
+        // Initialize Pannellum viewer
+        function initViewer(imageUrl) {
+            if (viewer) {
+                viewer.destroy();
+            }
+            
+            viewer = pannellum.viewer('pannellum-viewer', {
+                "type": "equirectangular",
+                "panorama": imageUrl,
+                "autoLoad": true,
+                "autoRotate": -2,
+                "showZoomCtrl": true,
+                "showFullscreenCtrl": false,
+                "compass": true,
+                "hotSpots": [
+                    {
+                        "pitch": -2,
+                        "yaw": 0,
+                        "type": "info",
+                        "text": "Bienvenue dans ARCHISENSE VR"
+                    }
+                ]
+            });
+            
+            // Hide loading overlay when image is loaded
+            viewer.on('load', function() {
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                }, 500);
+            });
+        }
+        
+        // Open Viewer
+        viewButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const env = button.getAttribute('data-env');
+                
+                // Set environment info
+                currentEnvName.textContent = environmentData[env].name;
+                currentEnvDesc.textContent = environmentData[env].desc;
+                
+                // Show loading overlay
+                loadingOverlay.style.display = 'flex';
+                progressBar.style.width = '0%';
+                
+                // Show viewer
+                pannellumViewer.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                
+                // Simulate loading progress
+                simulateProgress();
+                
+                // Initialize the viewer after a short delay
+                setTimeout(() => {
+                    initViewer(environmentData[env].image);
+                }, 1000);
+            });
+        });
+        
+        // Close Viewer
+        closeViewer.addEventListener('click', () => {
+            pannellumViewer.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Toggle fullscreen mode
+        fullscreenButton.addEventListener('click', () => {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else {
+                pannellumViewer.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            }
+        });
+        
+        // Toggle VR mode
+        vrButton.addEventListener('click', () => {
+            if (viewer) {
+                viewer.toggleFullscreen();
+                viewer.toggleVR();
+            }
+        });
+        
+        // Handle fullscreen change events
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) {
+                fullscreenButton.innerHTML = '<i class="fas fa-compress"></i>';
+            } else {
+                fullscreenButton.innerHTML = '<i class="fas fa-expand"></i>';
+            }
+        });
+        
+        // Time option selection
+        const timeOptions = document.querySelectorAll('.time-option');
+        timeOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from siblings
+                const siblings = Array.from(this.parentNode.children);
+                siblings.forEach(sib => sib.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                
+                // Toggle checkbox
+                const checkbox = this.querySelector('input');
+                checkbox.checked = !checkbox.checked;
+            });
+        });
+    </script>
+</body>
+</html>

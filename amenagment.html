@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>استمارة التقييم الحسي والمعرفي المتقدمة للطفل</title>
+
+<style>
+:root{
+  --primary:#4fb3ff;
+  --secondary:#7be495;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --text:#222;
+}
+
+body{
+  margin:0;
+  font-family:Segoe UI,Tahoma;
+  background:var(--bg);
+  color:var(--text);
+}
+
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:25px;
+  text-align:center;
+  border-radius:0 0 20px 20px;
+}
+
+.container{
+  max-width:950px;
+  margin:auto;
+  padding:20px;
+}
+
+.progress-bar{
+  height:10px;
+  background:#ddd;
+  border-radius:20px;
+  overflow:hidden;
+  margin:20px 0;
+}
+
+.progress{
+  height:100%;
+  width:0%;
+  background:var(--primary);
+  transition:0.3s;
+}
+
+.card{
+  display:none;
+  background:var(--card);
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.card.active{display:block;}
+
+h3{color:var(--primary);margin-bottom:10px;}
+
+label{display:block;margin-top:10px;font-weight:500;}
+
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  margin-top:5px;
+}
+
+textarea{min-height:60px;}
+
+.btns{
+  display:flex;
+  justify-content:space-between;
+  margin-top:20px;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.next{background:var(--primary);color:white;}
+.prev{background:#ccc;}
+.submit{background:var(--secondary);color:white;}
+
+.result{
+  display:none;
+  text-align:center;
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>استمارة التقييم الحسي والمعرفي المتقدمة</h2>
+<p>Autism Sensory & Cognitive Architecture Profiling</p>
+</header>
+
+<div class="container">
+
+<div class="progress-bar"><div class="progress" id="progress"></div></div>
+
+<form id="form">
+
+<!-- 1 -->
+<div class="card active">
+<h3>1. المعلومات الأساسية</h3>
+<input id="name" placeholder="الاسم الكامل" required>
+<input id="age" type="number" placeholder="العمر">
+<select id="gender"><option>ذكر</option><option>أنثى</option></select>
+<input id="city" placeholder="المدينة">
+</div>
+
+<!-- 2 -->
+<div class="card">
+<h3>2. التشخيص</h3>
+<select id="diag"><option>نعم</option><option>لا</option></select>
+<textarea id="diag_details" placeholder="تفاصيل التشخيص"></textarea>
+</div>
+
+<!-- 3 -->
+<div class="card">
+<h3>3. التواصل والإدراك</h3>
+<select id="speech">
+<option>لا يتكلم</option>
+<option>كلمات بسيطة</option>
+<option>جمل قصيرة</option>
+<option>جمل كاملة</option>
+</select>
+<select id="understanding">
+<option>ضعيف</option>
+<option>متوسط</option>
+<option>جيد</option>
+</select>
+<textarea id="social"></textarea>
+</div>
+
+<!-- 4 VISUAL -->
+<div class="card">
+<h3>4. الحس البصري (Visual Processing)</h3>
+<label>التأثر بالضوء القوي</label>
+<select id="vision_light">
+<option>حساسية عالية</option>
+<option>متوسطة</option>
+<option>منخفضة</option>
+</select>
+
+<label>التأثر بالوميض / الشاشات</label>
+<select id="vision_screen">
+<option>يتأثر بشدة</option>
+<option>متوسط</option>
+<option>لا يتأثر</option>
+</select>
+
+<label>تفضيل الألوان</label>
+<select id="colors">
+<option>هادئة</option>
+<option>زاهية</option>
+<option>لا فرق</option>
+</select>
+
+<label>تتبع الحركة البصرية</label>
+<select id="tracking">
+<option>ضعيف</option>
+<option>متوسط</option>
+<option>جيد</option>
+</select>
+</div>
+
+<!-- 5 AUDITORY -->
+<div class="card">
+<h3>5. الحس السمعي (Auditory Processing)</h3>
+<label>تحمل الضوضاء</label>
+<select id="noise">
+<option>ضعيف</option>
+<option>متوسط</option>
+<option>عالٍ</option>
+</select>
+
+<label>الاستجابة للأصوات المفاجئة</label>
+<select id="sudden_sound">
+<option>مزعج جداً</option>
+<option>متوسط</option>
+<option>لا يتأثر</option>
+</select>
+
+<label>هل يغطي أذنيه؟</label>
+<select id="ears">
+<option>نعم</option><option>لا</option>
+</select>
+
+<label>تفضيل الأصوات</label>
+<textarea id="sound_pref"></textarea>
+</div>
+
+<!-- 6 TOUCH -->
+<div class="card">
+<h3>6. الحس اللمسي</h3>
+<label>ملمس الملابس</label>
+<select id="clothes">
+<option>حساسية عالية</option>
+<option>متوسطة</option>
+<option>طبيعي</option>
+</select>
+
+<label>لمس الآخرين</label>
+<select id="touch_people">
+<option>يتجنب</option>
+<option>طبيعي</option>
+<option>يحب</option>
+</select>
+
+<label>استجابة العناق</label>
+<select id="hug">
+<option>يرفض</option>
+<option>يقبل</option>
+<option>يبحث عنه</option>
+</select>
+</div>
+
+<!-- 7 MOVEMENT -->
+<div class="card">
+<h3>7. الحس الحركي (Vestibular)</h3>
+<label>الحركة</label>
+<select id="movement">
+<option>يحب الحركة الزائدة</option>
+<option>طبيعي</option>
+<option>يتجنب الحركة</option>
+</select>
+
+<label>الدوران / القفز</label>
+<select id="spin">
+<option>يبحث عنه</option>
+<option>طبيعي</option>
+<option>يكرهه</option>
+</select>
+
+<label>التوازن</label>
+<select id="balance">
+<option>ضعيف</option>
+<option>متوسط</option>
+<option>جيد</option>
+</select>
+</div>
+
+<!-- 8 COGNITIVE -->
+<div class="card">
+<h3>8. الإدراك والانتباه</h3>
+<select id="attention">
+<option>أقل من دقيقة</option>
+<option>1-5 دقائق</option>
+<option>أكثر من 10 دقائق</option>
+</select>
+
+<select id="instructions">
+<option>لا يتبع</option>
+<option>جزئياً</option>
+<option>يتبع جيداً</option>
+</select>
+
+<textarea id="cognitive_notes"></textarea>
+</div>
+
+<!-- RESULT -->
+<div class="card">
+<h3>9. السلوك والتكيف</h3>
+<textarea id="behavior"></textarea>
+<textarea id="calming"></textarea>
+<textarea id="triggers"></textarea>
+</div>
+
+<button type="button" class="prev" onclick="prev()">السابق</button>
+<button type="button" class="next" onclick="next()">التالي</button>
+<button type="submit" class="submit" style="display:none">تحليل</button>
+
+</form>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+let i=0;
+const cards=document.querySelectorAll('.card');
+const progress=document.getElementById('progress');
+const form=document.getElementById('form');
+const result=document.getElementById('result');
+
+function show(){
+cards.forEach(c=>c.classList.remove('active'));
+cards[i].classList.add('active');
+progress.style.width=(i/(cards.length-1))*100+'%';
+
+document.querySelector('.prev').style.display=i===0?'none':'block';
+document.querySelector('.next').style.display=i===cards.length-1?'none':'block';
+document.querySelector('.submit').style.display=i===cards.length-1?'block':'none';
+}
+
+function next(){if(i<cards.length-1){i++;show();}}
+function prev(){if(i>0){i--;show();}}
+
+function collect(){
+return {
+vision:document.getElementById('vision_light').value,
+sound:document.getElementById('noise').value,
+touch:document.getElementById('clothes').value,
+movement:document.getElementById('movement').value,
+attention:document.getElementById('attention').value
+};
+}
+
+form.onsubmit=(e)=>{
+e.preventDefault();
+const d=collect();
+let score=0;
+
+if(d.vision=="حساسية عالية")score++;
+if(d.sound=="ضعيف")score++;
+if(d.movement=="يحب الحركة الزائدة")score++;
+
+let rec="";
+if(score>=2)rec="غرفة التهدئة 🧘‍♂️";
+else if(d.movement=="يحب الحركة الزائدة")rec="الحديقة الحسية 🌿";
+else rec="الغرفة الحسية 🎨";
+
+result.style.display="block";
+result.innerHTML="<h2>التوصية</h2><h1>"+rec+"</h1>";
+
+localStorage.setItem("child_profile",JSON.stringify(d));
+localStorage.setItem("recommendation",rec);
+};
+
+show();
+</script>
+
+</body>
+</html>
